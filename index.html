@@ -150,7 +150,7 @@ const ALL=Object.keys(D.links);
 const ext=(u,l,c='')=>`<a class="${c}" href="${u}" target="_blank" rel="noopener">${l}</a>`;
 const of=c=>Object.entries(D.articles).filter(([,a])=>a.ch===c&&!a.brand);
 function home(){return head()+`<div class="media"><video src="media/filme.mp4?v=8" poster="img/capa.jpg?v=6" autoplay muted loop playsinline preload="auto" aria-label="Filme da interface"></video><button class="som" type="button" aria-pressed="false">Ativar som</button><div class="load" role="status"><i></i><span>Carregando o filme…</span></div></div>
-<section class="intro"><p class="kicker">O desafio</p><h2>Pix por aproximação entre duas pessoas no Mercado Pago.</h2><div class="row-btn" style="margin-top:28px">${ext(D.figma,'Abrir o Figma ↗','pill ghost')}${ext('media/prototipos.html','Testar os protótipos ↗','pill ghost')}</div></section>`+rows()+foot(ALL)}
+<section class="intro"><p class="kicker">O projeto</p><h2>Pix por aproximação entre duas pessoas no Mercado Pago.</h2><div class="row-btn" style="margin-top:28px">${ext(D.figma,'Abrir o Figma ↗','pill ghost')}${ext('media/prototipos.html','Testar os protótipos ↗','pill ghost')}</div></section>`+rows()+foot(ALL)}
 function inner(c){const p=D.pages[c],arts=of(c),isShort=([,a])=>!a.brand&&JSON.stringify([a.lead,a.body]).length<420&&!a.body.some(b=>b[0]==='i'),shortA=arts.filter(isShort),longA=arts.filter(x=>!isShort(x));
  const made=[...new Set(arts.flatMap(([,a])=>a.made))];
  const srcs=[...new Map(arts.flatMap(([,a])=>a.src).map(x=>[x[1],x])).values()];
