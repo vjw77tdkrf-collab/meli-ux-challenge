@@ -119,6 +119,13 @@ h1,h2,.lead,#menu nav a,.module h2,.stat strong{font-weight:500!important;letter
 /* blueprint grande */
 #sheet .tbl{max-width:none;width:calc(100vw - 48px);margin-left:calc(50% - 50vw + 24px);cursor:grab}#sheet .tbl table{table-layout:auto;width:max-content;font-size:16px;border-spacing:8px}#sheet .tbl th,#sheet .tbl td{min-width:240px!important;max-width:280px;padding:18px;hyphens:none}#sheet .tbl tbody th,#sheet .tbl thead th:first-child{min-width:140px!important}
 .fan:has(img[src*="img/s-"]){height:500px;width:232px}
+
+/* quatro telas: uma linha só, largura cheia, sem corte */
+.boards section:only-child{flex-basis:100%}
+.boards .board:has(>figure:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,32px);padding:clamp(16px,3vw,40px)}
+.boards .board:has(>figure:nth-child(4):last-child) .scr{aspect-ratio:auto}
+.boards .board:has(>figure:nth-child(4):last-child) .scr img{height:auto}
+.boards:not(:has(section:nth-child(2)))+.arrows{display:none}
 </style></head><body>
 <div id="nomobile"><small>Meli UX Challenge</small><h2>Esta página não está disponível para smartphone.</h2><p>Para ver o vídeo e testar os protótipos, abra o link em um computador.</p></div>
 <div id="gate"><h1>coimbra.work</h1><form><input type="password" aria-label="Senha" autocomplete="off" placeholder="senha"><p><small aria-live="polite"></small></p></form></div>
