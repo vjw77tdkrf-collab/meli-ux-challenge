@@ -65,9 +65,10 @@ button{border-radius:99px;font-weight:500;padding:12px 22px}#play.on{background:
 .top .bg{justify-self:end;background:none;border:0;padding:12px 0;cursor:pointer}.top .bg i{display:block;width:22px;height:2px;margin:5px 0;background:#140b05}
 .mn{position:fixed;z-index:29;top:88px;right:max(20px,calc(50% - 610px));background:#fff;border:1px solid #e2e0da;border-radius:12px;padding:12px;display:none;min-width:240px}
 .mn.on{display:grid}.mn a{padding:10px 14px;color:#140b05;text-decoration:none;font:500 15px Figtree,sans-serif}.mn a:hover{text-decoration:underline}
-main{inset:152px 0 24px!important}#back{top:96px!important;left:max(20px,calc(50% - 610px))!important}
-.actions{top:96px!important;bottom:auto!important;left:calc(max(20px,calc(50% - 610px)) + 140px)!important;right:auto!important}
-@media(max-width:860px){.top{height:64px}.top b{font-size:14px}.mn{top:64px}#back{top:70px!important}main{inset:118px 0 76px!important}.actions{top:auto!important;bottom:16px!important;left:0!important;right:0!important}}
+body:not(.in) main{inset:152px 0 24px!important}body:not(.in) #back{top:96px!important;left:max(20px,calc(50% - 610px))!important}
+body:not(.in) .actions{top:96px!important;bottom:auto!important;left:calc(max(20px,calc(50% - 610px)) + 140px)!important;right:auto!important}
+@media(max-width:860px){.top{height:64px}.top b{font-size:14px}.mn{top:64px}body:not(.in) #back{top:70px!important}body:not(.in) main{inset:118px 0 76px!important}body:not(.in) .actions{top:auto!important;bottom:16px!important;left:0!important;right:0!important}}
+body.in .top,body.in .mn{display:none}
 </style></head>
 <body><div class="top"><a class="lg" href="../index.html">coimbra.work</a><b>Meli UX Challenge</b><button type="button" class="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div><nav class="mn" aria-label="Capítulos"><a href="../index.html#/desafio">O desafio</a><a href="../index.html#/discovery">Discovery</a><a href="../index.html#/benchmark">Benchmark</a><a href="../index.html#/estrategia">Estratégia</a><a href="../index.html#/ideacao">Ideação</a><a href="../index.html#/experiencia">Experiência</a><a href="../index.html#/confianca">Confiança e acessibilidade</a><a href="../index.html#/perguntas">Sete perguntas</a><a href="../index.html#/processo">Processo e próximos passos</a><a href="../index.html">Início</a></nav><script>(()=>{const b=document.querySelector(".top .bg"),m=document.querySelector(".mn");const set=v=>{m.classList.toggle("on",v);b.setAttribute("aria-expanded",v)};b.onclick=()=>set(!m.classList.contains("on"));addEventListener("keydown",e=>{if(e.key==="Escape")set(false)})})()</script>
 <section id="home"><div class="shead"><a href="../index.html">coimbra.work</a><b>Meli UX Challenge</b><a class="v" href="../index.html">Voltar ao site</a></div>
@@ -113,7 +114,7 @@ const $=s=>document.querySelector(s),f=$('#f');
 // respiro em volta dos celulares dentro do palco
 const inner="<style>header,footer{display:none!important}body{background:transparent!important;overflow:hidden}html,body{height:100%}body{display:flex;align-items:center;justify-content:center}#fit{margin:0}#stage{height:900px!important}.phone{top:66px!important}</style>";
 let watch;
-function route(){const k=location.hash.slice(1),on=!!D[k];$('#home').hidden=on;$('#view').hidden=!on;watch?.disconnect();
+function route(){const k=location.hash.slice(1),on=!!D[k];$('#home').hidden=on;document.body.classList.toggle('in',on);$('#view').hidden=!on;watch?.disconnect();
   if(!on){f.removeAttribute('srcdoc');return}
   document.title=$(`.card[href="#${k}"] h2`).textContent+' · Pix por aproximação';$('#play').classList.remove('on');
   const html=new TextDecoder().decode(Uint8Array.from(atob(D[k]),c=>c.charCodeAt(0)));
