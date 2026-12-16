@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Meli UX Challenge · coimbra.work</title>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f7f4;--ink:#140b05;--mute:#6b655f;--line:#e2e0da;--dark:#110a05;--pad:max(20px,calc(50% - 610px));--serif:'Newsreader',Georgia,serif;--sans:'Figtree',system-ui,sans-serif}
+:root{--bg:#f7f7f4;--ink:#140b05;--mute:#6b655f;--line:#e2e0da;--dark:#110a05;--pad:max(20px,calc(50% - 610px));--serif:'Figtree',system-ui,sans-serif;--sans:'Figtree',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 h1,h2,h3,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.018em;font-optical-sizing:auto;text-wrap:balance}
@@ -106,6 +106,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;gap:12px}header>:last-chi
 .flow{padding:56px var(--pad);border-top:1px solid var(--line)}.flow h2{font:400 34px/1.15 var(--serif);margin:0 0 8px}.flow h3{font:600 15px var(--sans);margin:36px 0 12px}.fsub{font-size:18px;margin:0 0 24px;max-width:760px}.flow .fs{padding:0;justify-content:flex-start}.fs figure{margin:0;flex:0 0 auto;width:220px}.fs img{width:100%;height:auto!important;aspect-ratio:auto!important;object-fit:contain;max-height:none;display:block;border-radius:24px;border:1px solid var(--line)}.fs figcaption{font-size:13px;margin-top:8px}.why{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.why div{background:#fff;border-radius:12px;padding:20px}.why small{color:#009EE3;font-weight:600}.why h4{margin:8px 0;font-size:16px}.why p{margin:0;font-size:14px;line-height:1.5}.flow .tbl{margin:0}.proto{padding:24px var(--pad) 8px;margin:0}.flow .proto{padding:0}.sk td,.sk th{font-size:13px;text-align:left;vertical-align:top}.brain{width:100%;border-radius:16px;display:block;background:#0f1115}@media(max-width:900px){.why{grid-template-columns:1fr 1fr}.clips video{height:420px}}@media(max-width:560px){.why{grid-template-columns:1fr}}
 .fs.wide figure{width:min(560px,80vw)}.fs.wide img{border-radius:12px}
 .sk thead th:first-child{background:#009EE3;color:#fff;border-radius:8px}
+h1,h2,.lead,#menu nav a,.module h2,.stat strong{font-weight:500!important;letter-spacing:-.015em}#menu nav a{font-weight:400!important;letter-spacing:0}
 </style></head><body>
 <div id="gate"><h1>coimbra.work</h1><form><input type="password" aria-label="Senha" autocomplete="off" placeholder="senha"><p><small aria-live="polite"></small></p></form></div>
 <div id="menu" role="dialog" aria-label="Menu"></div>
@@ -123,7 +124,7 @@ const rows=()=>`<div class="list">${D.chapters.map(([id,n,t])=>`<a href="#/${id}
 const ALL=Object.keys(D.links);
 const ext=(u,l,c='')=>`<a class="${c}" href="${u}" target="_blank" rel="noopener">${l}</a>`;
 const of=c=>Object.entries(D.articles).filter(([,a])=>a.ch===c&&!a.brand);
-function home(){return head()+`<div class="media"><video src="media/filme.mp4?v=7" poster="img/capa.jpg?v=6" autoplay muted loop playsinline preload="auto" aria-label="Filme da interface"></video><button class="som" type="button" aria-pressed="false">Ativar som</button><div class="load" role="status"><i></i><span>Carregando o filme…</span></div></div>
+function home(){return head()+`<div class="media"><video src="media/filme.mp4?v=8" poster="img/capa.jpg?v=6" autoplay muted loop playsinline preload="auto" aria-label="Filme da interface"></video><button class="som" type="button" aria-pressed="false">Ativar som</button><div class="load" role="status"><i></i><span>Carregando o filme…</span></div></div>
 <section class="intro"><p class="kicker">O desafio</p><h2>Pix por aproximação entre duas pessoas no Mercado Pago.</h2><div class="row-btn" style="margin-top:28px">${ext(D.figma,'Abrir o Figma ↗','pill ghost')}${ext('media/prototipos.html','Testar os protótipos ↗','pill ghost')}</div></section>`+rows()+foot(ALL)}
 function chapter(c){const p=D.pages[c],i=D.chapters.findIndex(x=>x[0]===c),n=D.chapters[i][1],nx=D.chapters[(i+1)%D.chapters.length],arts=of(c),isShort=([,a])=>!a.brand&&JSON.stringify([a.lead,a.body]).length<420&&!a.body.some(b=>b[0]==='i'),shortA=arts.filter(isShort),longA=arts.filter(x=>!isShort(x));
  const made=[...new Set(arts.flatMap(([,a])=>a.made))];
