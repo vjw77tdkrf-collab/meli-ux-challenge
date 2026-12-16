@@ -112,7 +112,9 @@ h1,h2,.lead,#menu nav a,.module h2,.stat strong{font-weight:500!important;letter
 .hero{margin:24px var(--pad) 48px}.hero img{width:100%;display:block;border-radius:16px}.hero.alta img{max-width:640px;margin:0 auto}@media(max-width:700px){.hero{margin:16px 12px 32px}.hero img{aspect-ratio:4/5;object-fit:cover}}
 .mood{columns:4 220px;column-gap:12px}.mood a{display:block;margin:0 0 12px;break-inside:avoid}.mood img{width:100%;display:block;border-radius:12px}@media(max-width:700px){.mood{columns:2}}
 .gallery figure:has(img[src^="img/app"]){flex:0 0 min(84vw,calc((min(100vw,1260px) - 68px)/3));scroll-snap-align:start}.gallery img[src^="img/app"]{width:100%;height:auto!important;aspect-ratio:4/5!important;object-fit:cover!important;max-height:none!important}
+#nomobile{display:none}@media (max-width:700px),(pointer:coarse) and (max-height:500px){body{overflow:hidden}#nomobile{display:flex;position:fixed;inset:0;z-index:99999;background:#f7f7f4;color:#140b05;flex-direction:column;justify-content:center;padding:32px;font-family:Figtree,system-ui,sans-serif}#nomobile small{font-size:14px;font-weight:600;margin-bottom:auto}#nomobile h2{font-size:32px;line-height:1.15;margin:0 0 16px}#nomobile p{font-size:17px;line-height:1.5;color:#6b655f;margin:0 0 auto}}
 </style></head><body>
+<div id="nomobile"><small>Meli UX Challenge</small><h2>Esta página não está disponível para smartphone.</h2><p>Para ver o vídeo e testar os protótipos, abra o link em um computador.</p></div>
 <div id="gate"><h1>coimbra.work</h1><form><input type="password" aria-label="Senha" autocomplete="off" placeholder="senha"><p><small aria-live="polite"></small></p></form></div>
 <div id="menu" role="dialog" aria-label="Menu"></div>
 <div id="page"></div>
