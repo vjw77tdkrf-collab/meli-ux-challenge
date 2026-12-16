@@ -73,7 +73,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;gap:12px}header>:last-chi
 .media video{width:100%;height:100%;object-fit:contain;display:block}.load{background:#ffffffb8}
 .som{position:absolute;right:16px;bottom:16px;z-index:2;border:1px solid var(--line);background:#fffffff0;color:var(--ink);border-radius:99px;padding:10px 18px;font:500 14px var(--sans);cursor:pointer}
 .doc{margin:0 var(--pad);padding-top:56px}.doc>section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;border-top:1px solid var(--line);padding:48px 0}
-.doc h2{font:400 32px/1.15 var(--serif)}.doc h3{font:600 17px var(--sans);margin:28px 0 8px}.doc h3:first-child{margin-top:0}.doc p{font-size:19px;line-height:1.55;margin:0 0 16px}.doc p.li{position:relative;padding-left:22px;margin-bottom:10px}.doc p.li:before{content:"—";position:absolute;left:0;color:var(--mute)}
+.doc h2{font:400 32px/1.15 var(--serif)}.doc h3{font:600 17px var(--sans);margin:28px 0 8px}.doc h3:first-child{margin-top:0}.doc p{font-size:19px;line-height:1.55;margin:0 0 16px}.doc p.li{position:relative;padding-left:22px;margin-bottom:10px}.doc p.li:before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:#009EE3}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}.shots.wide{grid-template-columns:minmax(0,1fr)}.shots img{width:100%;aspect-ratio:auto;height:auto;object-fit:contain;display:block;border-radius:12px}.shots figure{margin:0;min-width:0}.shots figcaption{font-size:13px;color:var(--mute);margin-top:8px}
 @media(max-width:860px){.doc>section{grid-template-columns:minmax(0,1fr);gap:16px}.shots{gap:8px}}
 .ctx[hidden]{display:none}@media(max-width:900px){.ctx{gap:32px}.meta{max-width:none}}
@@ -101,6 +101,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;gap:12px}header>:last-chi
 #menu header{display:flex;justify-content:space-between;align-items:center}#menu header #x{margin-left:auto;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
 #menu nav a{font-size:clamp(19px,1.8vw,24px);line-height:1.3;padding:12px 0;border-bottom:1px solid #ffffff26}#menu nav a:first-child{border-top:1px solid #ffffff26}#menu .body{align-content:start;padding-top:16px}#menu .body>*{min-width:0}
 .inl .row{display:grid;grid-template-columns:1fr 2fr 1fr;gap:32px;padding:32px 0;border-top:1px solid var(--line)}.inl h3{margin:0;font:400 24px/1.25 var(--serif)}.inl .il{margin:0 0 10px;font-weight:600}.inl p,.inl ul{margin-top:0}.inl .row>div>h3{margin:14px 0 4px;font:600 13px Figtree,sans-serif}.inl aside a{display:block;font-size:13px;text-decoration:underline;margin-bottom:6px}@media(max-width:900px){.inl .row{grid-template-columns:1fr;gap:12px}}
+.inl p.li,.doc p.li{position:relative;padding:0 0 0 22px;margin:0 0 10px;border:0;line-height:1.5}.inl p.li:before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:#009EE3}.doc h3+p.li,.doc .kit+p.li{margin-top:6px}
 </style></head><body>
 <div id="gate"><h1>coimbra.work</h1><form><input type="password" aria-label="Senha" autocomplete="off" placeholder="senha"><p><small aria-live="polite"></small></p></form></div>
 <div id="menu" role="dialog" aria-label="Menu"></div>
