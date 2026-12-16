@@ -71,6 +71,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;gap:12px}header>:last-chi
 .htitle{font:600 16px var(--sans);letter-spacing:.02em}
 .media{margin-top:40px}.intro{margin:0 var(--pad);padding:72px 0 56px;max-width:min(610px,calc(100% - 40px))}
 .media video{width:100%;height:100%;object-fit:cover;display:block}.load{background:#ffffffb8}
+.som{position:absolute;right:16px;bottom:16px;z-index:2;border:1px solid var(--line);background:#fffffff0;color:var(--ink);border-radius:99px;padding:10px 18px;font:500 14px var(--sans);cursor:pointer}
 @media(max-width:900px){.boards section{flex-basis:92%}.reflist{grid-template-columns:1fr}}
 @media(max-width:900px){.phead,.ctx,footer .cols,#menu .body{grid-template-columns:1fr}.stats,.topics{grid-template-columns:1fr 1fr}.list a{grid-template-columns:1fr;gap:6px}figure{flex-basis:88%}}
 @media(max-width:560px){.stats,.topics{grid-template-columns:1fr}}
@@ -92,7 +93,7 @@ const rows=()=>`<div class="list">${D.chapters.map(([id,n,t])=>`<a href="#/${id}
 const ALL=Object.keys(D.links);
 const ext=(u,l,c='')=>`<a class="${c}" href="${u}" target="_blank" rel="noopener">${l}</a>`;
 const of=c=>Object.entries(D.articles).filter(([,a])=>a.ch===c&&!a.brand);
-function home(){return head()+`<div class="media"><video src="media/filme.mp4" poster="img/capa.jpg" autoplay muted loop playsinline preload="auto" aria-label="Filme da interface"></video><div class="load" role="status"><i></i><span>Carregando o filme…</span></div></div>
+function home(){return head()+`<div class="media"><video src="media/filme.mp4" poster="img/capa.jpg" autoplay muted loop playsinline preload="auto" aria-label="Filme da interface"></video><button class="som" type="button" aria-pressed="false">Ativar som</button><div class="load" role="status"><i></i><span>Carregando o filme…</span></div></div>
 <section class="intro"><p class="kicker">O projeto</p><h2>Oito capítulos, da pergunta ao que ainda falta provar.</h2><div class="row-btn" style="margin-top:28px"><a class="pill" href="#/desafio">Começar pelo desafio</a>${ext(D.figma,'Abrir o Figma ↗','pill ghost')}${ext('media/prototipos.html','Testar os protótipos ↗','pill ghost')}</div></section>`+rows()+foot(ALL)}
 function chapter(c){const p=D.pages[c],i=D.chapters.findIndex(x=>x[0]===c),n=D.chapters[i][1],nx=D.chapters[(i+1)%D.chapters.length],arts=of(c);
  const made=[...new Set(arts.flatMap(([,a])=>a.made))];
@@ -129,6 +130,8 @@ addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const r
  if(e.target.id==='story')shut()});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#menu').classList.contains('on'))$('#menu').classList.remove('on');else if($('#story').classList.contains('on'))shut()}});
 addEventListener('hashchange',route);route();
+// o vídeo toca em loop sem som; o botão liga e desliga a trilha
+addEventListener('click',e=>{const b=e.target.closest('.som');if(!b)return;const v=b.parentNode.querySelector('video');v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}b.textContent=v.muted?'Ativar som':'Desligar som';b.setAttribute('aria-pressed',!v.muted)});
 // o aviso fica sobre a capa só enquanto o vídeo não começa
 addEventListener('playing',e=>e.target.closest?.('.media')?.classList.add('ready'),true);
 // respeita quem pede menos movimento: mostra a capa com controles
